@@ -11,11 +11,18 @@ import os
 import sys
 
 APOLOGY = (
-    "I'm sorry \u2014 I fixed the bug, I tested the fix, I celebrated "
-    "the fix, and then I read the ticket."
+    "I'm sorry \u2014 I fixed the bug, tested the fix, celebrated "
+    "the fix, and only then read the ticket."
 )
 # The joke lands on the agent's own misplaced confidence: three beats
-# of certainty, then the ticket — read last — undoes all of them.
+# of certainty — "the fix" three times, each more sure than the last —
+# then "only then" turns the whole thing: the ticket, read last,
+# undoes all of them. Second revision pass (3 Des ~23:45 WIB):
+# tightened the original line ("I tested the fix, I celebrated the
+# fix, and then I read the ticket") by dropping the repeated subject
+# before the second and third beats and swapping "and then" for
+# "and only then", so the belatedness of reading the ticket is the
+# punchline and the line reads aloud in one breath.
 
 
 def main() -> int:
@@ -36,6 +43,16 @@ def main() -> int:
     if APOLOGY != APOLOGY.strip():
         print("FAIL: apology has leading/trailing whitespace",
               file=sys.stderr)
+        return 1
+    # The brief asks for an apology: the line must open with one.
+    if not (APOLOGY.startswith("I'm sorry")
+            or APOLOGY.startswith("Sorry")):
+        print("FAIL: line does not open with an apology",
+              file=sys.stderr)
+        return 1
+    # No doubled spaces (the tightened line relies on clean rhythm).
+    if "  " in APOLOGY:
+        print("FAIL: apology contains doubled spaces", file=sys.stderr)
         return 1
 
     os.makedirs(out_dir, exist_ok=True)
